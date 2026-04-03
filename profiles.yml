@@ -1,0 +1,10 @@
+mi_proyecto_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # Conectamos directamente a la base de datos en el path
+      path: "md:airbyte_curso"
+      extensions:
+        - motherduck
+      motherduck_token: "{{ env_var('MOTHERDUCK_TOKEN') }}"
